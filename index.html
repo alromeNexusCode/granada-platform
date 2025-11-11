@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة غرناطة الشاملة - Granada Integrated Platform</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/app-icon.svg">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/visual-effects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-university"></i>
+                <h1>منصة غرناطة الشاملة</h1>
+            </div>
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-university header-logo"></i>
+                    <h1>منصة غرناطة</h1>
+                </div>
+                
+                <nav class="main-nav">
+                    <button class="nav-btn active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>لوحة التحكم</span>
+                    </button>
+                    <button class="nav-btn" data-section="library">
+                        <i class="fas fa-book"></i>
+                        <span>المكتبة</span>
+                    </button>
+                    <button class="nav-btn" data-section="ai-images">
+                        <i class="fas fa-magic"></i>
+                        <span>مولد الصور</span>
+                    </button>
+                    <button class="nav-btn" data-section="ai-chat">
+                        <i class="fas fa-comments"></i>
+                        <span>المساعد الذكي</span>
+                    </button>
+                    <button class="nav-btn" data-section="cloud-storage">
+                        <i class="fas fa-cloud"></i>
+                        <span>التخزين السحابي</span>
+                    </button>
+                    <button class="nav-btn" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </button>
+                </nav>
+
+                <div class="user-section">
+                    <div class="user-profile" id="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <span class="user-name">الضيف</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="notifications" id="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notification-count">0</span>
+                    </div>
+                    
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم الرئيسية</h2>
+                    <p>مرحباً بك في منصة غرناطة الشاملة</p>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>1,247</h3>
+                            <p>كتاب في المكتبة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>856</h3>
+                            <p>صور مولدة بـ AI</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>2.4 GB</h3>
+                            <p>مساحة التخزين</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>23</h3>
+                            <p>مستخدم نشط</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3><i class="fas fa-rocket"></i> إجراءات سريعة</h3>
+                    <div class="action-grid">
+                        <button class="action-btn" onclick="showSection('ai-images')">
+                            <i class="fas fa-magic"></i>
+                            <span>إنشاء صورة جديدة</span>
+                        </button>
+                        <button class="action-btn" onclick="showSection('library')">
+                            <i class="fas fa-search"></i>
+                            <span>البحث في المكتبة</span>
+                        </button>
+                        <button class="action-btn" onclick="showSection('ai-chat')">
+                            <i class="fas fa-question"></i>
+                            <span>طرح سؤال</span>
+                        </button>
+                        <button class="action-btn" onclick="showSection('cloud-storage')">
+                            <i class="fas fa-upload"></i>
+                            <span>رفع ملف</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3><i class="fas fa-clock"></i> النشاطات الأخيرة</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <i class="fas fa-image activity-icon"></i>
+                            <div class="activity-content">
+                                <p>تم إنشاء صورة جديدة باستخدام AI</p>
+                                <span class="activity-time">منذ 5 دقائق</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-book activity-icon"></i>
+                            <div class="activity-content">
+                                <p>تم إضافة كتاب "تاريخ غرناطة" للمكتبة</p>
+                                <span class="activity-time">منذ 15 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-cloud activity-icon"></i>
+                            <div class="activity-content">
+                                <p>تم رفع ملف إلى التخزين السحابي</p>
+                                <span class="activity-time">منذ ساعة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library Section with 3D Space Effects -->
+            <section id="library-section" class="content-section space-library-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-rocket"></i> المكتبة الفضائية ثلاثية الأبعاد</h2>
+                    <div class="library-controls">
+                        <div class="search-section">
+                            <input type="text" id="library-search" placeholder="ابحث في المكتبة الفضائية..." class="space-search-input">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="view-mode-controls">
+                            <button class="view-mode-btn active" data-view="3d-space">
+                                <i class="fas fa-cube"></i>
+                                عرض ثلاثي الأبعاد
+                            </button>
+                            <button class="view-mode-btn" data-view="grid">
+                                <i class="fas fa-th"></i>
+                                شبكة
+                            </button>
+                            <button class="view-mode-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                                قائمة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="library-stats space-stats">
+                    <div class="stat-card space-stat">
+                        <div class="stat-icon rotating">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number">1,247</h4>
+                            <p>عنصر في الفضاء</p>
+                        </div>
+                    </div>
+                    <div class="stat-card space-stat">
+                        <div class="stat-icon pulsing">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number">89%</h4>
+                            <p>مدار مشغول</p>
+                        </div>
+                    </div>
+                    <div class="stat-card space-stat">
+                        <div class="stat-icon floating">
+                            <i class="fas fa-meteor"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number">5,432</h4>
+                            <p>تحميل هذا الشهر</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3D Space Library Container -->
+                <div class="space-library-container" id="space-library">
+                    <!-- Star field background -->
+                    <div class="star-field" id="star-field">
+                        <!-- Stars generated dynamically -->
+                    </div>
+                    
+                    <!-- Particle system -->
+                    <div class="particle-field" id="particle-field">
+                        <!-- Particles generated dynamically -->
+                    </div>
+                    
+                    <!-- Floating 3D items -->
+                    <div class="library-items-3d" id="items-3d-container">
+                        <!-- 3D items will be generated dynamically -->
+                    </div>
+                    
+                    <!-- 3D Controls -->
+                    <div class="space-controls">
+                        <div class="control-panel">
+                            <button class="control-btn zoom-in" title="تكبير">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="control-btn zoom-out" title="تصغير">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="control-btn reset-view" title="إعادة تعيين العرض">
+                                <i class="fas fa-home"></i>
+                            </button>
+                            <button class="control-btn auto-rotate" title="دوران تلقائي">
+                                <i class="fas fa-sync"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Legacy views for fallback -->
+                <div class="library-views" style="display: none;">
+                    <div class="books-grid" id="books-grid">
+                        <!-- Books will be loaded dynamically -->
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="page-btn" id="prev-page">
+                            <i class="fas fa-chevron-right"></i>
+                            السابق
+                        </button>
+                        <span class="page-info">صفحة 1 من 25</span>
+                        <button class="page-btn" id="next-page">
+                            التالي
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Image Generator Section -->
+            <section id="ai-images-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-magic"></i> مولد الصور بالذكاء الاصطناعي</h2>
+                    <p>أنشئ صوراً مذهلة باستخدام قوة الذكاء الاصطناعي المتقدمة</p>
+                </div>
+                
+                <div class="ai-image-generator">
+                    <!-- Generation Progress -->
+                    <div class="generation-progress" id="generation-progress-container" style="display: none;">
+                        <div class="progress-header">
+                            <h3>جاري توليد الصورة...</h3>
+                            <div class="progress-status" id="generation-status">تحليل الوصف...</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="generation-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Generation Controls -->
+                    <div class="generator-controls">
+                        <div class="prompt-section" id="prompt-container">
+                            <label for="image-prompt">وصف الصورة المطلوب:</label>
+                            <textarea id="image-prompt" placeholder="اكتب وصفاً مفصلاً للصورة التي تريدها... مثال: منظر طبيعي جميل لغروب الشمس فوق الجبال، بألوان دافئة وأجواء ساحرة" rows="4"></textarea>
+                            <div class="prompt-tips">
+                                <span>نصائح للنتائج أفضل:</span>
+                                <button class="tip-btn" onclick="insertPrompt('منظر طبيعي جميل، ألوان زاهية، إضاءة طبيعية')">طبيعة</button>
+                                <button class="tip-btn" onclick="insertPrompt('بورتريه احترافي، إضاءة درامية، خلفية باهتة')">بورتريه</button>
+                                <button class="tip-btn" onclick="insertPrompt('فن حديث، ألوان متدرجة، تأثيرات ضوئية')">فني</button>
+                                <button class="tip-btn" onclick="insertPrompt('معمار إسلامي، زخارف عربية، أضواء ذهبية')">معماري</button>
+                            </div>
+                        </div>
+                        
+                        <div class="generation-options">
+                            <div class="option-row">
+                                <div class="option-group">
+                                    <label>نموذج الذكاء الاصطناعي:</label>
+                                    <select id="ai-model">
+                                        <option value="openai-dall-e-3">DALL-E 3 (الأحدث)</option>
+                                        <option value="stability-xl">Stable Diffusion XL</option>
+                                        <option value="midjourney-v6">Midjourney V6</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="option-group">
+                                    <label>الحجم:</label>
+                                    <select id="image-size">
+                                        <option value="1024x1024">1024x1024 (مربع عالي الدقة)</option>
+                                        <option value="1024x768">1024x768 (منظر طبيعي)</option>
+                                        <option value="768x1024">768x1024 (بورتريه)</option>
+                                        <option value="1920x1080">1920x1080 (شاشة عريضة)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="option-group">
+                                    <label>الجودة:</label>
+                                    <select id="image-quality">
+                                        <option value="standard">عادية</option>
+                                        <option value="hd">عالية الدقة</option>
+                                        <option value="ultra">فائقة الجودة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="option-row">
+                                <div class="option-group">
+                                    <label>الأسلوب:</label>
+                                    <select id="image-style">
+                                        <option value="vivid">زاهي وحيوي</option>
+                                        <option value="natural">طبيعي</option>
+                                        <option value="artistic">فني</option>
+                                        <option value="photographic">فوتوغرافي</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="option-group">
+                                    <label>عدد الصور:</label>
+                                    <select id="image-count">
+                                        <option value="1">صورة واحدة</option>
+                                        <option value="2">صورتان</option>
+                                        <option value="4">أربع صور</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="option-group">
+                                    <label>خطوات التحسين:</label>
+                                    <select id="generation-steps">
+                                        <option value="30">30 خطوة (سريع)</option>
+                                        <option value="50" selected>50 خطوة (متوازن)</option>
+                                        <option value="80">80 خطوة (عالي الجودة)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="generation-actions">
+                            <button id="generate-btn" class="generate-btn">
+                                <i class="fas fa-magic"></i>
+                                <span>توليد صورة</span>
+                            </button>
+                            <button class="clear-btn" onclick="clearPrompt()">
+                                <i class="fas fa-eraser"></i>
+                                مسح
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Generated Images -->
+                    <div class="generated-images-container">
+                        <div class="generated-images" id="generated-images">
+                            <div class="images-placeholder">
+                                <div class="placeholder-icon">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                                <h3>ستظهر الصور المولدة هنا</h3>
+                                <p>ابدأ بكتابة وصف للصورة واضغط على "توليد صورة"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Gallery -->
+                <div class="ai-gallery">
+                    <div class="gallery-header">
+                        <h3><i class="fas fa-images"></i> معرض الصور المحفوظة</h3>
+                        <div class="gallery-controls">
+                            <button class="view-toggle active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-toggle" data-view="masonry">
+                                <i class="fas fa-columns"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-grid" id="ai-gallery-grid">
+                        <!-- Saved images will appear here -->
+                    </div>
+                </div>
+                
+                <!-- Favorites Section -->
+                <div class="favorites-section">
+                    <h3><i class="fas fa-heart"></i> الصور المفضلة</h3>
+                    <div class="favorite-images" id="favorite-images">
+                        <p class="empty-message">لا توجد صور مفضلة بعد</p>
+                    </div>
+                </div>
+                
+                <!-- Generation History -->
+                <div class="history-section">
+                    <h3><i class="fas fa-history"></i> سجل المحاولات</h3>
+                    <div class="generation-history" id="generation-history">
+                        <p class="empty-message">لا توجد محاولات توليد بعد</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Chat Section -->
+            <section id="ai-chat-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-comments"></i> المساعد الذكي</h2>
+                    <p>اسأل أي سؤال واحصل على إجابات شاملة ومفيدة</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>مرحباً! أنا مساعدك الذكي في منصة غرناطة. كيف يمكنني مساعدتك اليوم؟</p>
+                                <span class="message-time">الآن</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-section">
+                        <div class="quick-questions">
+                            <span>أسئلة سريعة:</span>
+                            <button class="quick-question" onclick="askQuestion('ما هو تاريخ غرناطة؟')">تاريخ غرناطة</button>
+                            <button class="quick-question" onclick="askQuestion('كيفية إنشاء مكتبة رقمية؟')">إنشاء مكتبة</button>
+                            <button class="quick-question" onclick="askQuestion('ما هو الذكاء الاصطناعي؟')">الذكاء الاصطناعي</button>
+                        </div>
+                        
+                        <div class="input-container">
+                            <input type="text" id="chat-input" placeholder="اكتب سؤالك هنا..." class="chat-input">
+                            <button id="send-message-btn" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cloud Storage Section -->
+            <section id="cloud-storage-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cloud"></i> التخزين السحابي المتقدم</h2>
+                    <div class="storage-controls">
+                        <div class="storage-usage">
+                            <div class="usage-info">
+                                <span class="usage-text">2.4 GB من 5 GB مستخدم</span>
+                                <div class="usage-bar">
+                                    <div class="usage-fill" id="usage-fill" style="width: 48%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sync-controls">
+                            <button class="sync-now-btn">
+                                <i class="fas fa-sync"></i>
+                                مزامنة الآن
+                            </button>
+                            <div class="sync-status" id="sync-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>متزامن</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Storage Dashboard -->
+                <div class="storage-dashboard" id="cloud-storage-interface">
+                    <div class="storage-stats">
+                        <div class="stat-card">
+                            <h3>المساحة المستخدمة</h3>
+                            <div class="storage-meter">
+                                <div class="storage-fill" id="storage-meter-fill" style="width: 48%"></div>
+                            </div>
+                            <p class="storage-details">2.4 GB من 5 GB</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h3>حالة المزامنة</h3>
+                            <div class="sync-status" id="cloud-sync-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>متزامن</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h3>العناصر المحفوظة</h3>
+                            <div class="data-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">الصور المولدة</span>
+                                    <span class="stat-value" id="ai-images-count">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">عناصر المكتبة</span>
+                                    <span class="stat-value" id="library-items-count">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">ملفات المستخدم</span>
+                                    <span class="stat-value" id="user-files-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="storage-actions">
+                        <button class="btn btn-primary upload-btn" onclick="triggerFileUpload()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            رفع ملفات
+                        </button>
+                        <button class="btn btn-outline create-folder-btn">
+                            <i class="fas fa-folder-plus"></i>
+                            مجلد جديد
+                        </button>
+                        <button class="btn btn-outline export-data-btn">
+                            <i class="fas fa-download"></i>
+                            تصدير البيانات
+                        </button>
+                        <button class="btn btn-outline import-data-btn">
+                            <i class="fas fa-upload"></i>
+                            استيراد البيانات
+                        </button>
+                        <button class="btn btn-outline storage-settings-btn">
+                            <i class="fas fa-cog"></i>
+                            الإعدادات
+                        </button>
+                    </div>
+                    
+                    <div class="recent-syncs">
+                        <h3>سجل المزامنة الأخيرة</h3>
+                        <div class="sync-history" id="sync-history">
+                            <p class="empty-message">لا توجد مزامنة حتى الآن</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="file-browser" id="file-browser">
+                    <div class="file-controls">
+                        <div class="search-files">
+                            <input type="text" id="file-search" placeholder="البحث في الملفات..." class="file-search-input">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="file-view-controls">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="file-list" id="file-list">
+                        <!-- Files will be loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> الإعدادات</h2>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-sidebar">
+                        <button class="settings-nav-btn active" data-tab="profile">
+                            <i class="fas fa-user"></i>
+                            الملف الشخصي
+                        </button>
+                        <button class="settings-nav-btn" data-tab="preferences">
+                            <i class="fas fa-sliders-h"></i>
+                            التفضيلات
+                        </button>
+                        <button class="settings-nav-btn" data-tab="security">
+                            <i class="fas fa-shield-alt"></i>
+                            الأمان
+                        </button>
+                        <button class="settings-nav-btn" data-tab="notifications">
+                            <i class="fas fa-bell"></i>
+                            الإشعارات
+                        </button>
+                        <button class="settings-nav-btn" data-tab="about">
+                            <i class="fas fa-info-circle"></i>
+                            حول التطبيق
+                        </button>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <div id="profile-tab" class="settings-tab active">
+                            <h3>معلومات الحساب</h3>
+                            <form class="profile-form">
+                                <div class="form-group">
+                                    <label>الاسم الكامل:</label>
+                                    <input type="text" value="المستخدم الحالي">
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني:</label>
+                                    <input type="email" value="user@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>الوصف الشخصي:</label>
+                                    <textarea rows="3">عاشق للمعرفة والثقافة الإسلامية</textarea>
+                                </div>
+                                <button type="submit" class="save-btn">
+                                    <i class="fas fa-save"></i>
+                                    حفظ التغييرات
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div id="preferences-tab" class="settings-tab">
+                            <h3>تفضيلات التطبيق</h3>
+                            <div class="preference-group">
+                                <label>لغة الواجهة:</label>
+                                <select>
+                                    <option>العربية</option>
+                                    <option>English</option>
+                                    <option>Español</option>
+                                </select>
+                            </div>
+                            <div class="preference-group">
+                                <label>وضع العرض:</label>
+                                <select>
+                                    <option>فاتح</option>
+                                    <option>داكن</option>
+                                    <option>تلقائي</option>
+                                </select>
+                            </div>
+                            <div class="preference-group">
+                                <label>حجم الخط:</label>
+                                <input type="range" min="12" max="20" value="16">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div id="upload-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>رفع الملفات</h3>
+                <button class="close-modal" onclick="closeUploadModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب الملفات هنا أو انقر للاختيار</p>
+                    <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png,.mp4,.mp3">
+                </div>
+                <div class="upload-progress" id="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Authentication Screen -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fas fa-university"></i>
+                        <h1>منصة غرناطة</h1>
+                        <p>منصة شاملة متكاملة مع ذكاء اصطناعي</p>
+                    </div>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">تسجيل الدخول</button>
+                    <button class="auth-tab" data-tab="register">إنشاء حساب</button>
+                </div>
+                
+                <div class="auth-content">
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form active">
+                        <div class="form-group">
+                            <label for="login-email">البريد الإلكتروني</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">كلمة المرور</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <div class="form-group remember-me">
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me">تذكرني</label>
+                        </div>
+                        <button type="submit" class="auth-submit">
+                            <i class="fas fa-sign-in-alt"></i>
+                            تسجيل الدخول
+                        </button>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name">الاسم الكامل</label>
+                            <input type="text" id="register-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">البريد الإلكتروني</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">كلمة المرور</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">تأكيد كلمة المرور</label>
+                            <input type="password" id="register-confirm" name="confirm" required>
+                        </div>
+                        <button type="submit" class="auth-submit">
+                            <i class="fas fa-user-plus"></i>
+                            إنشاء حساب
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Screen (After Login) -->
+    <div id="main-app" class="main-app" style="display: none;">
+        <!-- Space Background Canvas -->
+        <canvas id="space-canvas" class="space-canvas"></canvas>
+        
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <i class="fas fa-university"></i>
+                    <h1>غرناطة بلاتفورم</h1>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-link active" data-section="home">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </button>
+                    <button class="nav-link" data-section="ai-generator">
+                        <i class="fas fa-magic"></i>
+                        <span>مولد الصور</span>
+                    </button>
+                    <button class="nav-link" data-section="library">
+                        <i class="fas fa-book"></i>
+                        <span>المكتبة الذكية</span>
+                    </button>
+                    <button class="nav-link" data-section="cloud-storage">
+                        <i class="fas fa-cloud"></i>
+                        <span>التخزين السحابي</span>
+                    </button>
+                    <button class="nav-link" data-section="chat">
+                        <i class="fas fa-comments"></i>
+                        <span>الدردشة</span>
+                    </button>
+                </nav>
+                <div class="header-actions">
+                    <button class="header-btn" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="header-btn" id="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <button class="header-btn" id="profile-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="header-btn logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home-section" class="content-section active">
+                <div class="section-header">
+                    <h1>مرحباً بك في منصة غرناطة</h1>
+                    <p>اكتشف عالم المعرفة والتكنولوجيا المتقدمة</p>
+                </div>
+                <div class="home-grid">
+                    <div class="feature-card" data-section="ai-generator">
+                        <div class="card-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>مولد الصور بالذكاء الاصطناعي</h3>
+                        <p>أنشئ صوراً مذهلة وجذابة باستخدام أحدث تقنيات الذكاء الاصطناعي</p>
+                        <button class="card-action">ابدأ الآن</button>
+                    </div>
+                    
+                    <div class="feature-card" data-section="library">
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>المكتبة الذكية ثلاثية الأبعاد</h3>
+                        <p>استكشف التطبيقات في بيئة فضائية ثلاثية الأبعاد مذهلة</p>
+                        <button class="card-action">استكشف</button>
+                    </div>
+                    
+                    <div class="feature-card" data-section="cloud-storage">
+                        <div class="card-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3>التخزين السحابي المتقدم</h3>
+                        <p>احفظ ملفاتك وأعمالك بأمان في السحابة مع إمكانية الوصول من أي مكان</p>
+                        <button class="card-action">فتح</button>
+                    </div>
+                    
+                    <div class="feature-card" data-section="chat">
+                        <div class="card-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>الدردشة الذكية</h3>
+                        <p>تحدث مع مساعد ذكي ذكي للحصول على المساعدة والمعلومات</p>
+                        <button class="card-action">ابدأ المحادثة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Generator Section -->
+            <section id="ai-generator-section" class="content-section">
+                <div class="section-header">
+                    <h1>مولد الصور بالذكاء الاصطناعي</h1>
+                    <p>أنشئ صوراً مذهلة من النصوص</p>
+                </div>
+                <div class="generator-container">
+                    <div class="prompt-section">
+                        <label for="image-prompt">صف الصورة التي تريدها:</label>
+                        <textarea id="image-prompt" placeholder="مثال: منظر طبيعي جميل مع mountains والبحر، أسلوب فني جميل..."></textarea>
+                        <button id="generate-btn" class="generate-btn">
+                            <i class="fas fa-magic"></i>
+                            توليد الصورة
+                        </button>
+                    </div>
+                    <div class="result-section">
+                        <div id="generated-image" class="generated-image">
+                            <p>ستظهر الصورة المولدة هنا</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library Section -->
+            <section id="library-section" class="content-section">
+                <div class="section-header">
+                    <h1>المكتبة الذكية ثلاثية الأبعاد</h1>
+                    <p>اكتشف التطبيقات في الفضاء الخارجي</p>
+                </div>
+                <div class="library-container">
+                    <div class="library-controls">
+                        <input type="text" id="library-search" placeholder="ابحث عن التطبيقات...">
+                        <select id="library-filter">
+                            <option value="all">جميع الفئات</option>
+                            <option value="productivity">الإنتاجية</option>
+                            <option value="education">التعليم</option>
+                            <option value="entertainment">الترفيه</option>
+                            <option value="utilities">الأدوات</option>
+                        </select>
+                    </div>
+                    <div class="library-3d-view">
+                        <div class="space-view">
+                            <canvas id="library-space-canvas"></canvas>
+                            <div class="floating-apps" id="floating-apps"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cloud Storage Section -->
+            <section id="cloud-storage-section" class="content-section">
+                <div class="section-header">
+                    <h1>التخزين السحابي</h1>
+                    <p>احفظ ملفاتك بآمان في السحابة</p>
+                </div>
+                <div class="storage-container">
+                    <div class="storage-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-hdd"></i>
+                            <h3>المساحة المستخدمة</h3>
+                            <p id="used-space">2.4 GB</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-cloud"></i>
+                            <h3>إجمالي المساحة</h3>
+                            <p id="total-space">100 GB</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-file"></i>
+                            <h3>عدد الملفات</h3>
+                            <p id="file-count">147</p>
+                        </div>
+                    </div>
+                    <div class="file-browser">
+                        <div class="browser-toolbar">
+                            <button class="upload-btn" onclick="showUploadModal()">
+                                <i class="fas fa-upload"></i>
+                                رفع ملف
+                            </button>
+                            <button class="new-folder-btn">
+                                <i class="fas fa-folder-plus"></i>
+                                مجلد جديد
+                            </button>
+                        </div>
+                        <div class="file-list" id="file-list">
+                            <!-- Files will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat-section" class="content-section">
+                <div class="section-header">
+                    <h1>الدردشة الذكية</h1>
+                    <p>تحدث مع المساعد الذكي</p>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>مرحباً! أنا مساعدك الذكي في منصة غرناطة. كيف يمكنني مساعدتك اليوم؟</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="اكتب رسالتك هنا...">
+                        <button id="send-btn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>رفع الملفات</h3>
+                <button class="close-modal" onclick="closeUploadModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب الملفات هنا أو انقر للاختيار</p>
+                    <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png,.mp4,.mp3">
+                </div>
+                <div class="upload-progress" id="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="space-effects-3d.js"></script>
+    <script src="script.js"></script>
+    <script src="ai-image-generator.js"></script>
+    <script src="auth.js"></script>
+    <script src="library.js"></script>
+    <script src="cloud-storage.js"></script>
+</body>
+</html>
